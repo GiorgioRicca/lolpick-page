@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lolpick: champion select statistics for League of Legends</title>
+<meta name="description" content="A personal macOS companion app that shows patch statistics during League of Legends champion select.">
+<meta name="robots" content="noindex">
+<style>
+:root { --ink: #0f1318; --panel: #161c24; --line: #2a3541; --text: #e9eef3; --dim: #a3b0bd; --you: #ffd05c; --ally: #4db3ff; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--ink); color: var(--text); font: 17px/1.6 -apple-system, system-ui, "Segoe UI", sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header { padding: 72px 0 40px; }
+h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; letter-spacing: -.03em; max-width: 17ch; }
+header p { margin-top: 18px; max-width: 58ch; font-size: 19px; color: var(--dim); }
+.name { color: var(--you); font-size: 19px; font-weight: 650; margin: 0 0 14px; }
+h2 { font-size: 27px; line-height: 1.2; letter-spacing: -.015em; margin-bottom: 12px; }
+section { padding: 44px 0; border-top: 1px solid var(--line); }
+section > p, li { max-width: 68ch; } p + p { margin-top: 12px; }
+a { color: var(--ally); } a:focus-visible { outline: 2px solid var(--ally); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+figure { margin-top: 24px; } figcaption { margin-top: 10px; font-size: 14px; color: var(--dim); }
+.hud { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center; } .hud figure { margin: 0; }
+.scroll { overflow-x: auto; margin-top: 20px; } table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); } th { color: var(--dim); font-weight: 500; }
+code { font: 14px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; } ul { padding-left: 20px; margin-top: 12px; } li + li { margin-top: 6px; }
+footer { padding: 32px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); } footer p { max-width: 90ch; }
+@media (max-width: 760px) { header { padding-top: 48px; } .hud { grid-template-columns: 1fr; } .hud figure { max-width: 320px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="name">lolpick</p>
+  <h1>Patch statistics while you pick your champion</h1>
+  <p>A personal macOS companion app for League of Legends, built and used by one player. During champion select it puts win rates, matchups, runes and items side by side. The player compares the numbers and makes the choice.</p>
+  <figure><img src="draft.jpg" width="1180" height="840" alt="lolpick during champion select: both teams at the top, ten champion options with the player's mastery, and the statistics of the selected champion"><figcaption>Champion select, shown with a simulated draft and a made-up champion pool. The interface is in Italian.</figcaption></figure>
+</header>
+<main>
+<section>
+  <h2>Several options, never a single answer</h2>
+  <p>For each open role lolpick lists ten champions with their win rate, sample size, average gold difference at 15 minutes and results against the lane opponent. For the player's own pick, champion mastery counts for half of the ordering, so the list favours champions they already know.</p>
+  <p>Enemy roles are not shown in champion select, so lolpick estimates them from the champions and marks them with an asterisk. The player can correct them.</p>
+</section>
+<section>
+  <h2>Common runes and items for the champion</h2>
+  <p>Up to three rune pages are listed with their usage and win rate. One button copies a page to the client; it uses its own page and leaves the player's other pages untouched. Below the runes are the six most bought items for each purchase, filtered by the selected keystone.</p>
+  <figure><img src="build.jpg" width="1180" height="840" loading="lazy" alt="Rune pages and a table of the most bought items for each purchase slot"><figcaption>Item statistics always show how many games they are based on.</figcaption></figure>
+</section>
+<section>
+  <h2>Lane by lane, once both teams are complete</h2>
+  <p>Head-to-head win rate and gold at 15 minutes for each lane, plus early strength, wave control and gank exposure on a scale of 1 to 10.</p>
+  <figure><img src="lanes.jpg" width="1180" height="840" loading="lazy" alt="Table comparing the two champions in every lane"></figure>
+</section>
+<section class="hud">
+  <div>
+    <h2>A small overlay with static data</h2>
+    <p>The overlay repeats the lane numbers calculated in champion select. They stay the same for the whole game: lolpick does not read or react to anything that happens in the match.</p>
+    <p>It is an ordinary macOS window that lets clicks through. It can be moved or hidden with a keyboard shortcut.</p>
+  </div>
+  <figure><img src="overlay.png" width="320" alt="Overlay with win rate and gold difference for each lane"></figure>
+</section>
+<section>
+  <h2>What it reads and writes</h2>
+  <p>lolpick uses only the local League Client API. It does not use the Riot Web API.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Endpoint</th><th>Access</th><th>Purpose</th></tr></thead>
+    <tbody>
+    <tr><td><code>/lol-champ-select/v1/session</code></td><td>Read</td><td>Champions, bans, roles and timer of the current champion select</td></tr>
+    <tr><td><code>/lol-gameflow/v1/gameflow-phase</code></td><td>Read</td><td>Knowing when the game ends, to clear the numbers</td></tr>
+    <tr><td><code>/lol-champion-mastery/v1/local-player/champion-mastery</code></td><td>Read</td><td>The player's own champion pool. Kept in memory, never saved or sent</td></tr>
+    <tr><td><code>/data-store/v1/install-dir</code></td><td>Read</td><td>Finding the game settings file, to warn when full screen would cover the overlay</td></tr>
+    <tr><td><code>/lol-perks/v1/inventory</code></td><td>Read</td><td>Checking for a free rune page</td></tr>
+    <tr><td><code>/lol-perks/v1/pages</code></td><td>Read, write</td><td>Creating or updating lolpick's own rune page, only when the player clicks Import</td></tr>
+    <tr><td><code>/lol-perks/v1/currentpage</code></td><td>Write</td><td>Selecting that page after the same click</td></tr>
+    </tbody></table></div>
+</section>
+<section>
+  <h2>What it does not do</h2>
+  <ul>
+    <li>It does not pick, ban or accept a match automatically.</li>
+    <li>It does not identify players whose names are hidden, or look up any other player.</li>
+    <li>It does not read the live match, the game's memory or the screen.</li>
+    <li>It does not write advice or a game plan.</li>
+    <li>It has no accounts, ads, payments or tracking.</li>
+  </ul>
+</section>
+<section>
+  <h2>Data sources</h2>
+  <p>Champion, matchup, rune and item statistics are aggregated Diamond+ ranked data from <a href="https://lolalytics.com/">Lolalytics</a>. Gold at 15 minutes comes from <a href="https://u.gg/">U.GG</a>. The player downloads them with one button, and champion select then works from the saved files. Images and names come from Riot's Data Dragon.</p>
+  <p>lolpick is independent and is not affiliated with Lolalytics or U.GG.</p>
+</section>
+<section>
+  <h2>Status</h2>
+  <p>lolpick is a private project for personal use. It is not distributed, has no other users and is not monetized. It has not been approved by Riot Games. This page exists only to show the app to Riot Games during product registration.</p>
+</section>
+</main>
+<footer><p>lolpick isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p></footer>
+</div>
+</body>
+</html>
