@@ -70,6 +70,7 @@ footer { padding: 32px 0 56px; border-top: 1px solid var(--line); font-size: 14p
     <tr><td><code>/lol-champ-select/v1/session</code></td><td>Read</td><td>Champions, bans, roles and timer of the current champion select</td></tr>
     <tr><td><code>/lol-gameflow/v1/gameflow-phase</code></td><td>Read</td><td>Knowing when the game ends, to clear the numbers</td></tr>
     <tr><td><code>/lol-champion-mastery/v1/local-player/champion-mastery</code></td><td>Read</td><td>The player's own champion pool. Kept in memory, never saved or sent</td></tr>
+    <tr><td><code>/lol-summoner/v1/current-summoner</code></td><td>Read</td><td>Recognizing the player's own account, to load the settings saved for it on this computer. Never sent</td></tr>
     <tr><td><code>/data-store/v1/install-dir</code></td><td>Read</td><td>Finding the game settings file, to warn when full screen would cover the overlay</td></tr>
     <tr><td><code>/lol-perks/v1/inventory</code></td><td>Read</td><td>Checking for a free rune page</td></tr>
     <tr><td><code>/lol-perks/v1/pages</code></td><td>Read, write</td><td>Creating or updating lolpick's own rune page, only when the player clicks Import</td></tr>
