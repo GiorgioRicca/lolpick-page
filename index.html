@@ -56,7 +56,7 @@ footer { padding: 32px 0 56px; border-top: 1px solid var(--line); font-size: 14p
 <section class="hud">
   <div>
     <h2>A small overlay with static data</h2>
-    <p>The overlay shows the most common item build for the chosen runes and which side of the map, top or bottom, is expected to be behind in gold. Both are calculated from the two teams' champions before the game, or once if lolpick is opened later, and stay the same for the whole game: lolpick does not read or react to anything that happens in the match.</p>
+    <p>The overlay shows the most common item build for the chosen runes and which side of the map, top or bottom, is expected to be behind in gold. Both are calculated from the two teams' champions before the game, or once if lolpick is opened later, and stay the same for the whole game: lolpick does not read or react to anything that happens in the match. In ARAM: Mayhem the overlay instead shows a fixed list of the augments most often picked with the player's champion. It shows no augment win rates, and does not detect which augments are offered.</p>
     <p>It is an ordinary macOS window that lets clicks through. It can be moved or hidden with a keyboard shortcut.</p>
   </div>
   <figure><img src="overlay.png" width="192" alt="Overlay with six item icons and the weaker side of the map"></figure>
@@ -69,7 +69,7 @@ footer { padding: 32px 0 56px; border-top: 1px solid var(--line); font-size: 14p
     <tbody>
     <tr><td><code>/lol-champ-select/v1/session</code></td><td>Read</td><td>Champions, bans, roles and timer of the current champion select</td></tr>
     <tr><td><code>/lol-gameflow/v1/gameflow-phase</code></td><td>Read</td><td>Knowing whether a game is on, and when it ends, to clear the numbers</td></tr>
-    <tr><td><code>/lol-gameflow/v1/session</code></td><td>Read</td><td>Only if lolpick is opened after the game has started: champions, roles and summoner spells, as on the loading screen. Names and premade groups are ignored</td></tr>
+    <tr><td><code>/lol-gameflow/v1/session</code></td><td>Read</td><td>The queue type, to recognize ARAM: Mayhem. If lolpick is opened after the game has started, also champions, roles and summoner spells, as on the loading screen. Names and premade groups are ignored</td></tr>
     <tr><td><code>/lol-champion-mastery/v1/local-player/champion-mastery</code></td><td>Read</td><td>The player's own champion pool. Kept in memory, never saved or sent</td></tr>
     <tr><td><code>/lol-summoner/v1/current-summoner</code></td><td>Read</td><td>Recognizing the player's own account, to load the settings saved for it on this computer. Never sent</td></tr>
     <tr><td><code>/data-store/v1/install-dir</code></td><td>Read</td><td>Finding the game settings file, to warn when full screen would cover the overlay</td></tr>
@@ -90,8 +90,8 @@ footer { padding: 32px 0 56px; border-top: 1px solid var(--line); font-size: 14p
 </section>
 <section>
   <h2>Data sources</h2>
-  <p>Champion, matchup, teammate synergy, rune, summoner spell, item and game length statistics are aggregated Diamond+ ranked data from <a href="https://lolalytics.com/">Lolalytics</a>. Gold at 15 minutes comes from <a href="https://u.gg/">U.GG</a>. The player downloads them with one button, and champion select then works from the saved files, except for runes against one specific opponent, which are requested from Lolalytics when that matchup comes up. Images and names come from Riot's Data Dragon.</p>
-  <p>lolpick is independent and is not affiliated with Lolalytics or U.GG.</p>
+  <p>Champion, matchup, teammate synergy, rune, summoner spell, item and game length statistics are aggregated Diamond+ ranked data from <a href="https://lolalytics.com/">Lolalytics</a>. Gold at 15 minutes comes from <a href="https://u.gg/">U.GG</a>. ARAM: Mayhem augment pick rates come from <a href="https://arammayhem.com/data/">arammayhem.com</a> (CC BY 4.0), with names and icons from CommunityDragon. The player downloads them with one button, and champion select then works from the saved files, except for runes against one specific opponent, which are requested from Lolalytics when that matchup comes up. Images and names come from Riot's Data Dragon.</p>
+  <p>lolpick is independent and is not affiliated with Lolalytics, U.GG or arammayhem.com.</p>
 </section>
 <section>
   <h2>Status</h2>
